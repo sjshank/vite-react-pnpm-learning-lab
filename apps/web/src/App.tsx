@@ -1,11 +1,26 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./App.css";
+import {UiButton} from "@learning/ui-kit";
+import type {Task} from "@learning/types";
 
 const App = () => {
   const [count, setCount] = useState(0);
+  const [tasks] = useState<Task[]>([
+    {
+      id: "1",
+      title: "Sample Task",
+      status: "todo",
+    },
+  ]);
+
+  useEffect(() => {
+    fetch("/api/tasks")
+      .then((response) => response.json())
+      .then((data) => console.log(data));
+  }, []);
 
   return (
     <>
@@ -22,9 +37,15 @@ const App = () => {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
+        <UiButton
+          props={{
+            type: "button",
+            className: "counter",
+            onClick: () => setCount((count) => count + 1),
+          }}
+        >
           Count is {count}
-        </button>
+        </UiButton>
       </section>
 
       <div className="ticks"></div>
@@ -96,6 +117,14 @@ const App = () => {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+      <div>
+        {tasks.map((task) => (
+          <div key={task.id}>
+            <h3>{task.title}</h3>
+            <p>Status: {task.status}</p>
+          </div>
+        ))}
+      </div>
     </>
   );
 };

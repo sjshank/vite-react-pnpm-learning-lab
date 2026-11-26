@@ -1,0 +1,34 @@
+name: CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        # Setup pnpm for package management before installing dependencies
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile # Install dependencies using pnpm with frozen lockfile. Why frozen lockfile? To ensure the exact versions in the lockfile are used, preventing unexpected changes in dependencies.
+      - run: pnpm --filter @learning/types run typecheck
+      - run: pnpm --filter @learning/ui-kit run typecheck
+      - run: pnpm --filter @learning/api run typecheck
+      - run: pnpm --filter @learning/app-web run lint
+      - run: pnpm --filter @learning/app-web run build
