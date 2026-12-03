@@ -1,12 +1,39 @@
 import react, {reactCompilerPreset} from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import {defineConfig} from "vite";
+import {federation} from "@module-federation/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), babel({presets: [reactCompilerPreset()]})],
+  plugins: [
+    federation({
+      name: "web",
+      remotes: {
+        // Remote module for app-tasks
+        // This allows the web application to dynamically import components from the app-tasks module at runtime.
+        "app-tasks": {
+          type: "module",
+          name: "app-tasks",
+          entry: "http://localhost:4174/remoteEntry.js",
+        },
+      },
+      shared: {
+        // Shared context from the shared package, ensuring only one instance is used across federated modules.
+        // The shared context module from the shared package should be treated as a singleton to ensure consistent state across federated modules.
+        "@learning/shared/context": {singleton: true},
+        react: {singleton: true},
+        "react/": {singleton: true},
+        "react-dom": {singleton: true},
+        "react-dom/": {singleton: true},
+      },
+    }),
+    react(),
+    babel({presets: [reactCompilerPreset()]}),
+  ],
   // Configure the development server to proxy API requests to the backend server running on localhost:5001
   server: {
+    port: 5173,
+    strictPort: true,
     proxy: {
       // Proxy requests starting with /api to the backend server running on localhost:5001
       "/api": {

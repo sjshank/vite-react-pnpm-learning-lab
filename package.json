@@ -4,7 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
-  "scripts": {},
-  "dependencies": {},
-  "devDependencies": {}
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "task:graph": "turbo run build --graph",
+    "all": "turbo run typecheck lint build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
 }

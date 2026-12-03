@@ -27,8 +27,15 @@ jobs:
           node-version: 24
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile # Install dependencies using pnpm with frozen lockfile. Why frozen lockfile? To ensure the exact versions in the lockfile are used, preventing unexpected changes in dependencies.
-      - run: pnpm --filter @learning/types run typecheck
-      - run: pnpm --filter @learning/ui-kit run typecheck
-      - run: pnpm --filter @learning/api run typecheck
-      - run: pnpm --filter @learning/app-web run lint
-      - run: pnpm --filter @learning/app-web run build
+      - run: pnpm --filter @learning/ui-kit exec playwright install --with-deps chromium # Install Chromium browser for Playwright tests. Why with-deps? To ensure all necessary dependencies for Chromium are installed.
+
+      # - run: pnpm --filter @learning/types run typecheck
+      # - run: pnpm --filter @learning/ui-kit run typecheck
+      - run: pnpm --filter @learning/ui-kit run test:storybook # Run Storybook tests using Vitest. Does it require playwright? Yes, for browser-based tests.
+      # - run: pnpm --filter @learning/api run typecheck
+      - run: pnpm --filter @learning/ui-kit run build:storybook
+      # - run: pnpm --filter @learning/app-web run lint
+      # - run: pnpm --filter @learning/app-web run build
+
+      #  Run all tasks defined in turbo.json using pnpm all. This ensures typechecking, linting, and building are executed as per the turbo configuration.
+      - run: pnpm all
