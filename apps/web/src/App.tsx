@@ -1,12 +1,30 @@
-import {useEffect, useState} from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
+import {useEffect, useState, lazy, Suspense} from "react";
 import "./App.css";
-import {UiButton} from "@learning/ui-kit";
+import {SampleNameEmailForm, UiButton} from "@learning/ui-kit";
 import type {Task} from "@learning/types";
+import {useDisclosure} from "./hooks/use-disclousre";
+import {PolymorphicPatternExample} from "./components/polymorphic-pattern";
+import {Section, Box, Heading, Text, Button} from "@radix-ui/themes";
+import {ProfileForm} from "./components/rhf-demo/form";
+import {ControlledForm} from "./components/rhf-demo/controlled-form";
+import {ProfileWizard} from "./components/rhf-demo/profile-wizard";
+import {AuthContext} from "@learning/shared/context";
 
-const App = () => {
+const Task = lazy(() => import("app-tasks/components").then((module) => ({default: module.Tasks})));
+const HelloWorld = lazy(() =>
+  import("app-tasks/components").then((module) => ({
+    default: module.HelloWorld,
+  })),
+);
+
+type AppProps = {
+  appearance: "dark" | "light";
+  onToggleAppearance: () => void;
+};
+
+const App = ({appearance, onToggleAppearance}: AppProps) => {
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const {isOpen, onToggle} = useDisclosure();
   const [count, setCount] = useState(0);
   const [tasks] = useState<Task[]>([
     {
@@ -24,19 +42,15 @@ const App = () => {
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+      <Box className="theme-control">
+        <Button variant="soft" onClick={onToggleAppearance}>
+          Switch to {appearance === "dark" ? "light" : "dark"} mode
+        </Button>
+      </Box>
+      <Section id="center">
+        <Box>
+          <Heading as="h2">Get started with React + Radix UI + RHF</Heading>
+        </Box>
         <UiButton
           props={{
             type: "button",
@@ -46,85 +60,35 @@ const App = () => {
         >
           Count is {count}
         </UiButton>
-      </section>
+      </Section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-      <div>
+      {/* Headless and accessible components
+Separate interaction and accessibility behavior from visuals. Build a reusable dialog or menu that manages keyboard interaction and focus, while allowing different styling. */}
+      <Button id="disclosure-toggle" onClick={onToggle}>
+        {isOpen ? "Close Disclosure" : "Open Disclosure"}
+      </Button>
+      <Section aria-expanded={isOpen} aria-controls={"disclosure-toggle"} hidden={!isOpen}>
+        Disclosure Section - Headless hook example
+      </Section>
+      <AuthContext.Provider value={{isLoggedIn, logout: () => setIsLoggedIn(!isLoggedIn)}}>
+        <Suspense fallback={<div>Loading components...</div>}>
+          <Task />
+          <HelloWorld message="Hello from Web" />
+        </Suspense>
+      </AuthContext.Provider>
+      <Box>
         {tasks.map((task) => (
-          <div key={task.id}>
-            <h3>{task.title}</h3>
-            <p>Status: {task.status}</p>
-          </div>
+          <Box key={task.id}>
+            <Heading as="h2">{task.title}</Heading>
+            <Text as="p">Status: {task.status}</Text>
+          </Box>
         ))}
-      </div>
+      </Box>
+      <PolymorphicPatternExample />
+      <ProfileForm />
+      <ControlledForm />
+      <ProfileWizard />
+      <SampleNameEmailForm submitButtonText="Save" />
     </>
   );
 };

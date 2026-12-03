@@ -1,5 +1,2 @@
-import type {ComponentProps, ReactNode} from "react";
-
-export const UiButton = ({children, props}: {children: ReactNode; props: ComponentProps<"button">}) => {
-  return <button {...props}>{children}</button>;
-};
+export {UiButton} from "./components/ui-button";
+export {SampleNameEmailForm} from "./components/sample-form";

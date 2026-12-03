@@ -9,3 +9,14 @@ catalog:
 
 allowBuilds:
   esbuild: false
+
+minimumReleaseAgeExclude:
+  - "@chromatic-com/storybook@5.6.1"
+  - "@storybook/addon-a11y@11.0.0"
+  - "@storybook/addon-docs@11.0.0"
+  - "@storybook/addon-vitest@11.0.0"
+  - "@storybook/builder-vite@11.0.0"
+  - "@storybook/react-vite@11.0.0"
+  - "@storybook/react@11.0.0"
+  - storybook@11.0.0
+  - playwright-core@1.65.2

@@ -7,14 +7,28 @@
     ".": "./src/index.tsx"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build",
+    "test:storybook": "vitest run"
   },
   "peerDependencies": {
     "react": "catalog:"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "5.6.1",
+    "@radix-ui/themes": "^3.3.0",
+    "@storybook/addon-a11y": "11.0.0",
+    "@storybook/addon-docs": "11.0.0",
+    "@storybook/addon-vitest": "11.0.0",
+    "@storybook/react-vite": "11.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.1",
-    "typescript": "~6.0.3"
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest",
+    "storybook": "11.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "latest"
   }
 }
