@@ -1,0 +1,12 @@
+{
+  "src/single-spa.tsx": {
+    "file": "profile.js",
+    "name": "single-spa",
+    "src": "src/single-spa.tsx",
+    "isEntry": true
+  },
+  "style.css": {
+    "file": "profile.css",
+    "src": "style.css"
+  }
+}

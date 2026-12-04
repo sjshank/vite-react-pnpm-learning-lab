@@ -7,6 +7,7 @@ export const useTheme = () => {
 
   useEffect(() => {
     window.localStorage.setItem("appearance", appearance);
+    window.dispatchEvent(new Event("app:appearance-change"));
   }, [appearance]);
 
   const toggleAppearance = () => {

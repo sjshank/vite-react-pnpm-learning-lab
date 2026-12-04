@@ -1,0 +1,17 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build:single-spa": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist-single-spa/**"]
+    },
+    "preview:single-spa": {
+      "dependsOn": ["build:single-spa"],
+      "cache": false,
+      "persistent": false
+    },
+    "dev": {
+      "dependsOn": ["preview:single-spa"]
+    }
+  }
+}

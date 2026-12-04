@@ -1,13 +1,17 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["tsconfig.json"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
       "env": ["BUILD_TARGET"]
     },
-    "lint": {},
+
     "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {
       "dependsOn": ["^typecheck"]
     },
     "dev": {
