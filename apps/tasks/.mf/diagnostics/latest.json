@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/saurabhshankariya/.nvm/versions/node/v24.22.1/bin/node \\\"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc\\\" --project \\\"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/apps/tasks/node_modules/.federation/tsconfig.f5fe9480cf0c7921b285f103e7a15f15.json\\\"\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/saurabhshankariya/.nvm/versions/node/v24.22.1/bin/node \\\"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc\\\" --project \\\"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/apps/tasks/node_modules/.federation/tsconfig.e37ea9b9ee4f7e3e57ba09e06e8db464.json\\\"\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "/Users/saurabhshankariya/.nvm/versions/node/v24.22.1/bin/node \"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc\" --project \"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/apps/tasks/node_modules/.federation/tsconfig.f5fe9480cf0c7921b285f103e7a15f15.json\""
+      "cmd": "/Users/saurabhshankariya/.nvm/versions/node/v24.22.1/bin/node \"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc\" --project \"/Users/saurabhshankariya/Development/learning/ReactJS Learning/React_Vite_App/vite-react-pnpm-sample-app/apps/tasks/node_modules/.federation/tsconfig.e37ea9b9ee4f7e3e57ba09e06e8db464.json\""
     },
-    "timestamp": 1796236795091
+    "timestamp": 1796436068069
   }
 }
