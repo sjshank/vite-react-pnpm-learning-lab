@@ -3,11 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="%VITE_PROFILE_BASE_URL%profile.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vite-react-pnpm-sample-app</title>
+    <script src="https://ga.jspm.io/npm:es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "single-spa": "https://cdn.jsdelivr.net/npm/single-spa@6.0.3/lib/es2015/esm/single-spa.min.js",
+          "react": "https://esm.sh/react@19.2.0",
+          "react-dom": "https://esm.sh/react-dom@19.2.0",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.0/client",
+          "@learning/users": "%VITE_USERS_MFE_URL%",
+          "@learning/user-summary": "%VITE_USER_SUMMARY_MFE_URL%"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="mfe-root"></div>
+    <div id="mfe-error" hidden>
+      <p role="alert">This feature is unavailable. Please try again.</p>
+      <button id="mfe-retry" type="button">Reload page</button>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

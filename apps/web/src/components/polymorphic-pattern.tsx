@@ -1,5 +1,4 @@
 import {Section} from "@radix-ui/themes";
-
 type PolymorphicComponentProps = {
   as?: React.ElementType;
   children?: React.ReactNode;

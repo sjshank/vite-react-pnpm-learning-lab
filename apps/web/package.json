@@ -12,13 +12,16 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
+    "@learning/shared": "workspace:*",
     "@learning/types": "workspace:*",
     "@learning/ui-kit": "workspace:*",
-    "@learning/shared": "workspace:*",
     "@radix-ui/themes": "^3.3.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "^7.92.0",
+    "single-spa": "^6.0.3",
+    "single-spa-react": "^6.0.2",
+    "single-spa-react-app": "^0.1.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {

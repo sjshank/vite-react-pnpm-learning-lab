@@ -8,8 +8,11 @@ catalog:
   "@types/react": ^19.3.1
 
 allowBuilds:
+  core-js: false
+  ejs: false
+  es5-ext: false
   esbuild: false
-
+  fsevents: false
 minimumReleaseAgeExclude:
   - "@chromatic-com/storybook@5.6.1"
   - "@storybook/addon-a11y@11.0.0"

@@ -45,13 +45,13 @@ export default defineConfig({
       // why do we need this ?
       // The `dts` option is used to generate TypeScript declaration files for the exposed modules.
       // This helps with type safety and autocompletion when consuming the federated modules in other applications.
-      dts: {
-        generateTypes: {
-          abortOnError: true,
-          // Path to the TypeScript configuration file used for generating declaration files
-          tsConfigPath: "./tsconfig.app.json",
-        },
-      },
+      // dts: {
+      //   generateTypes: {
+      //     abortOnError: true,
+      //     // Path to the TypeScript configuration file used for generating declaration files
+      //     tsConfigPath: "./tsconfig.app.json",
+      //   },
+      // },
     }),
     react(),
   ],
